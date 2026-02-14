@@ -4,23 +4,41 @@ import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Trash2, Calculator } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface Course {
   id: string;
   name: string;
   credits: number;
-  grade: number;
+  grade: string;
 }
+
+const GRADE_POINTS: Record<string, number> = {
+  O: 10,
+  "A+": 9,
+  A: 8,
+  "B+": 7,
+  B: 6,
+  C: 5,
+  D: 4,
+  E: 0,
+};
 
 export default function CGPACalculator() {
   const [courses, setCourses] = useState<Course[]>([
-    { id: "1", name: "", credits: 3, grade: 4.0 },
+    { id: "1", name: "", credits: 3, grade: "O" },
   ]);
 
   const addCourse = () => {
     setCourses([
       ...courses,
-      { id: Math.random().toString(36).substr(2, 9), name: "", credits: 3, grade: 4.0 },
+      { id: Math.random().toString(36).substr(2, 9), name: "", credits: 3, grade: "O" },
     ]);
   };
 
@@ -38,7 +56,7 @@ export default function CGPACalculator() {
 
   const totalCredits = courses.reduce((sum, c) => sum + Number(c.credits || 0), 0);
   const totalPoints = courses.reduce(
-    (sum, c) => sum + Number(c.credits || 0) * Number(c.grade || 0),
+    (sum, c) => sum + Number(c.credits || 0) * (GRADE_POINTS[c.grade] || 0),
     0
   );
   const cgpa = totalCredits > 0 ? (totalPoints / totalCredits).toFixed(2) : "0.00";
@@ -81,16 +99,23 @@ export default function CGPACalculator() {
                       data-testid={`input-course-credits-${index}`}
                     />
                   </div>
-                  <div className="w-24">
-                    <label className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/40">Grade (0-4)</label>
-                    <Input
-                      type="number"
-                      step="0.1"
+                  <div className="w-32">
+                    <label className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/40">Grade</label>
+                    <Select
                       value={course.grade}
-                      onChange={(e) => updateCourse(course.id, "grade", Number(e.target.value))}
-                      className="mt-1 h-10 rounded-lg border-white/10 bg-white/5"
-                      data-testid={`input-course-grade-${index}`}
-                    />
+                      onValueChange={(val) => updateCourse(course.id, "grade", val)}
+                    >
+                      <SelectTrigger className="mt-1 h-10 rounded-lg border-white/10 bg-white/5">
+                        <SelectValue placeholder="Grade" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {Object.keys(GRADE_POINTS).map((g) => (
+                          <SelectItem key={g} value={g}>
+                            {g} ({GRADE_POINTS[g]})
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                   <Button
                     variant="ghost"
