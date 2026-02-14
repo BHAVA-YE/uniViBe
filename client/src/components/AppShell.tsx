@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import {
   Activity,
   BadgeCheck,
+  Calculator,
   CalendarDays,
   Crown,
   LayoutDashboard,
@@ -31,6 +32,7 @@ const nav: NavItem[] = [
   { href: "/leaderboard", label: "Leaderboard", icon: Crown, testId: "nav-leaderboard" },
   { href: "/organizer", label: "Organizer", icon: PlusCircle, testId: "nav-organizer" },
   { href: "/badges", label: "Badges", icon: BadgeCheck, testId: "nav-badges" },
+  { href: "/cgpa-calculator", label: "CGPA Calc", icon: Calculator, testId: "nav-cgpa" },
 ];
 
 function AvatarOrb({ name, url }: { name: string; url?: string | null }) {
