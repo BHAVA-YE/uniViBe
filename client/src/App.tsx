@@ -25,6 +25,7 @@ import EventCheckIn from "@/pages/EventCheckIn";
 import OrganizerEventRegistrations from "@/pages/OrganizerEventRegistrations";
 import OrganizerEventCertificates from "@/pages/OrganizerEventCertificates";
 import Badges from "@/pages/Badges";
+import CGPACalculator from "@/pages/CGPACalculator";
 import OrganizerIndexRedirects from "@/pages/OrganizerIndexRedirects";
 import NotFoundPage from "@/pages/NotFoundPage";
 
@@ -105,6 +106,12 @@ function Router() {
       <Route path="/badges">
         <RequireAuth>
           <Badges />
+        </RequireAuth>
+      </Route>
+
+      <Route path="/cgpa-calculator">
+        <RequireAuth>
+          <CGPACalculator />
         </RequireAuth>
       </Route>
 

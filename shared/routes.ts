@@ -249,6 +249,15 @@ export const api = {
       },
     },
   },
+  cgpa: {
+    calculator: {
+      method: "GET" as const,
+      path: "/cgpa-calculator" as const, // Frontend route
+      responses: {
+        200: z.any(),
+      },
+    },
+  },
 };
 
 export function buildUrl(
